@@ -123,12 +123,18 @@ Projects maintained at [jlt-commons](https://jlt-commons.github.io), a community
 - [uikit-demo](https://github.com/jlt-commons/uikit-demo) - A demo of glitter-uikit: a hub of live example windows (counter, currency converter, live FX, particle toy) built as a real macOS app bundle. [Docs](https://jlt-commons.github.io/uikit-demo/).
 - [ftxui-jolt](https://github.com/jlt-commons/ftxui-jolt) - A reagent-style API over [FTXUI](https://github.com/ArthurSonzogni/FTXUI), the C++ terminal UI library: components as functions returning hiccup, rendered through FTXUI's own event loop, focus handling, and mouse support.
 - [glimmer-bui](https://github.com/jlt-commons/glimmer-bui) - A glimmer backend over [BUI](https://github.com/ppmpreetham/BUI), Blender's UI as a standalone C library. Panels, number sliders and color swatches, with damage-driven rendering that costs nothing while the app sits idle.
+- [cui-jolt](https://github.com/jlt-commons/cui-jolt) - Bindings for [CUI](https://github.com/yappologistic/CUI), about 150 native UI components for C, with the whole API (521 functions, 336 structs, 94 enums) generated from its headers.
+- [jolt-skald](https://github.com/jlt-commons/jolt-skald) - Native desktop GUIs rendered by [Skald](https://github.com/BuLEEto/Skald), the Elm-architecture, Vulkan-rendered GUI framework for Odin.
 
 ### Concurrency
 
 - [ebb](https://github.com/jlt-commons/ebb) - A port of [missionary](https://github.com/leonoel/missionary): composable tasks and flows with real cancellation and glitch-free dataflow, running on Chez fibers. [Docs](https://jlt-commons.github.io/ebb/).
 - [ensemble](https://github.com/jlt-commons/ensemble) - Erlang processes and the OTP behaviours on Jolt's native fibers: links, exit signals, monitors, selective receive, `gen_server`, `gen_statem`, `gen_event`, supervisors, and applications. Distribution is not part of it yet.
 - [tapestry](https://github.com/jlt-commons/tapestry) - Structured concurrency primitives for Clojure on Jolt, backed by `core.async` fiber handles rather than manifold. Marked pre-1.0.
+
+### Networking
+
+- [plumeria](https://github.com/jlt-commons/plumeria) - A keep-alive HTTP/1.1 server that runs each connection on its own Jolt fiber, so handlers make plain blocking calls while the sockets underneath stay non-blocking.
 
 ### Storage
 
@@ -213,6 +219,16 @@ Independently maintained software built with Jolt, hosted and maintained outside
 - [jolt-admission](https://github.com/racklr-dev/jolt-admission) - Weighted admission control for a control plane. Requests are charged against a resource budget per resource, higher priority wins under contention, and a request that can't be granted before its timeout is denied. No runtime dependencies.
 - [jolt-cedar](https://github.com/racklr-dev/jolt-cedar) - Authorization decisions in the [Cedar](https://github.com/cedar-policy/cedar) policy language, through the `cedar-policy` crate's JSON entry points wrapped in a thin C ABI that Jolt binds with `jolt.ffi`. Needs a Rust toolchain to build the shim.
 - [jolt-markdown](https://github.com/racklr-dev/jolt-markdown) - A small markdown parser that returns blocks and inline spans and doesn't render anything, so a terminal, a web page or a console can each draw the same parse their own way. It also wraps spans to a column width and keeps their styles.
+- [malai](https://github.com/b12n-oss/malai) - [Specter](https://github.com/redplanetlabs/specter) on Jolt: a fork that keeps the `com.rpl.specter` namespaces, so existing `require` lines work unchanged, and caches paths per call site.
+- [phuttan](https://github.com/b12n-oss/phuttan) - A MySQL and MariaDB driver that binds libmariadb through `jolt.ffi`, so code written against next.jdbc runs on Jolt with no JVM or JDBC driver.
+- [jolt-postgres](https://github.com/chucklehead-dev/jolt-postgres) - A minimal PostgreSQL driver for Jolt's shared `jdbc.core` driver SPI, calling the `libpq` client library through `jolt.ffi`.
+- [jolt-http](https://github.com/cannotkenpute/jolt-http) - An explicit HTTP/1.1 client, plain and HTTPS, that speaks directly over Jolt's own `jolt.socket.native` sockets with no JVM and no `java.net`.
+- [Tapi](https://github.com/ronniedroid/Tapi) - Work-in-progress GTK4 and libadwaita bindings for Clojure on Jolt, generated from GIR.
+- [anchan](https://github.com/b12n-oss/anchan) - A terminal widget you can put in a GTK 4 window from Jolt, starting with a VTE backend. Early: it runs on Apple Silicon macOS, and Linux is untested.
+- [srce](https://github.com/kmetia/srce) - A dependency-free Clojure kernel with a context tree, services claimed by keyword, plugins as data and reversible effects. Runs on Babashka, JVM Clojure and Jolt.
+- [reakt](https://github.com/kmetia/reakt) - A standalone reactive engine over plain atoms, with auto-discovered reactions, cursors, batching and weak subscriptions, porting reagent.ratom semantics to Babashka, JVM Clojure and Jolt.
+- [host](https://github.com/kmetia/host) - A portable host layer for Clojure programs: time and queue primitives, durable writes, file locking, an EDN settings and credential store, and process-tree management across Babashka, JVM Clojure and Jolt.
+- [loader](https://github.com/kmetia/loader) - One contract for finding, resolving, loading and unloading namespaces, vars, classes and resources across Babashka, the JVM and Jolt, aimed at plugins and extensions.
 
 ### Sandboxing and Virtualization
 
@@ -248,6 +264,8 @@ Independently maintained software built with Jolt, hosted and maintained outside
 - [zent](https://github.com/olivergg/zent) - An orchestrator for local dev stacks such as Docker Compose services, processes and Quarkus apps, driven by a catalog of plain EDN data, with a live dashboard.
 - [agentic-guitar-partner](https://github.com/gzmask/agentic-guitar-partner) - Guitar-input, pitch-detection and looping experiments around Jolt, Carp and Csound. The current focus is a looper, tested on hardware, that records and replays the real stereo signal from a CoreAudio input.
 - [hyperjay](https://github.com/racklr-dev/hyperjay) - A barebones orchestrator for [jolt-microvm](https://github.com/racklr-dev/jolt-microvm) VMs on libkrun, with a GTK4 bench drawn by [glimmer-gtk](https://github.com/jolt-lang/glimmer-gtk). You pick a card, which is data describing a VM, then boot it, reboot it or stop it from the bench. Linux with KVM only.
+- [jonquil](https://github.com/b12n-oss/jonquil) - A DrRacket-style Clojure IDE written in Jolt, with a Definitions editor, an Interactions console, and a Stop that really stops. Jolt programs run out of process over nREPL, and it can also attach to JVM Clojure, ClojureDart, ClojureScript and jank.
+- [cloncher](https://github.com/licht1stein/cloncher) - A keyboard-first Linux launcher for apps, files and desktop actions, built with Jolt and [CUI](https://github.com/yappologistic/CUI), with its menu tree kept in EDN.
 
 ### Graphics and Games
 
@@ -257,6 +275,7 @@ Independently maintained software built with Jolt, hosted and maintained outside
 - [vector-feedback](https://github.com/jasalt/vector-feedback) - An interactive video-feedback instrument built on [slipstream](https://github.com/jlt-commons/slipstream). Previous frames are reprojected through a movable pinhole camera, so panning, rolling and dollying it produces spirals and tunnels.
 - [jolt-wasm-raylib-experiment](https://github.com/jasalt/jolt-wasm-raylib-experiment) - An experiment in running a Jolt app in the browser through Chez Scheme's Emscripten portable-bytecode target, rendering with raylib.
 - [joltlibretro](https://github.com/racklr-dev/joltlibretro) - A [libretro](https://www.libretro.com) frontend that `dlopen`s a core and drives it over `jolt.ffi`. Its terminal frontend draws frames as ANSI half-blocks and reads the keyboard, enough to play the free NES game Super Tilt Bro. in a TUI.
+- [wii-jolt](https://github.com/b12n-oss/wii-jolt) - Programs for the Nintendo Wii built from stock raylib 6.0, Chez Scheme 10.4.1 and Clojure through Jolt, compiled with devkitPro and tested in the Dolphin emulator.
 
 ## JVM and Clojure Libraries That Run on Jolt
 
@@ -330,10 +349,13 @@ Ordinary Clojure/JVM libraries confirmed to load and pass their conformance chec
 - [clojure-test-suite](https://github.com/jolt-lang/clojure-test-suite) - A `clojure.core` compliance test suite, originally built to characterize JVM Clojure's behavior for the [jank](https://github.com/jank-lang/jank) native-code dialect, used here to validate Jolt's own conformance.
 - [examples](https://github.com/jolt-lang/examples) - Runnable sample projects (an HTTP client and server, a Ring app, hiccup, Markdown, malli, a ray tracer, FFI) that double as a tour of the ecosystem. Each has a `deps.edn`; run one with `jolt run -m app.core` or `jolt -M:alias`.
 - [standard-clojure-style-jolt](https://github.com/crimeminister/standard-clojure-style-jolt) - A port of [Standard Clojure Style](https://github.com/oakmac/standard-clojure-style-js) to Jolt: a `standard-clj` CLI (`check`/`fix`/`list`, stdin support, `.standard-clj.edn` config) plus a library API (`format`/`parse`/`parse-ns`), compiling to a native binary with no JVM.
+- [fizzjolt](https://github.com/dxnn/fizzjolt) - A differential fuzzer that generates Clojure forms as data, runs each one on Jolt and on JVM Clojure, and reports where the results disagree.
+- [grenadine](https://github.com/clojurestar/grenadine) - A portable dependency resolver in pure Clojure, pomegranate without the JVM, used by Glojure and Jolt. It resolves Maven, Git and local coordinates into tools.deps-shaped bases with deterministic locks.
 
 ## Documentation and Guides
 
 - [Getting Started](https://jolt-lang.net/docs/getting-started.html) - Requirements and installation for Linux and macOS.
+- [b12n-gamedev-course](https://github.com/burinc/b12n-gamedev-course) - A free course that teaches Lisp and game programming together, in six phases from a first line of Clojure to a shipped raylib game, with Jolt as one of its three Lisps.
 - [Rationale](https://jolt-lang.net/docs/rationale.html) - Why Jolt targets Chez Scheme instead of the JVM.
 - [Differences from Clojure](https://jolt-lang.net/docs/differences.html) - Where Jolt's semantics diverge from JVM Clojure.
 - [Host Interop](https://jolt-lang.net/docs/host-interop.html) - Supplying a missing `clojure.core` function or shimming a Java class Jolt doesn't cover yet.
@@ -372,6 +394,9 @@ Other projects worth knowing about while exploring the Jolt ecosystem.
 - [raylib-jnk](https://github.com/b12n-oss/raylib-jnk) - A guide to calling C and C++ from [jank](https://jank-lang.org), written while porting raylib's examples. The 213 ported examples live in [raylib-jank-demo](https://github.com/b12n-oss/raylib-jank-demo), one small project each, so they sit side by side with [raylib-jolt-demo](https://github.com/jlt-commons/raylib-jolt-demo). [Guide](https://b12n-oss.github.io/raylib-jnk/) and [gallery](https://b12n-oss.github.io/raylib-jank-demo/).
 - [raygui-jnk](https://github.com/b12n-oss/raygui-jnk) - The 24 [raygui-jlt](https://github.com/jlt-commons/raygui-jlt) examples ported to jank, with the same names and descriptions so the two read as one library through two Clojure implementations. [Docs and gallery](https://b12n-oss.github.io/raygui-jnk/).
 - [raylib-clj](https://github.com/b12n-oss/raylib-clj) - raylib bindings for Clojure on the JVM, calling the C library through [coffi](https://github.com/IGJoshua/coffi) over JDK 22's foreign-function API. Its 113 examples moved to [raylib-clj-demo](https://github.com/b12n-oss/raylib-clj-demo), laid out the same way as the Jolt and jank demos. [Docs](https://b12n-oss.github.io/raylib-clj/) and [gallery](https://b12n-oss.github.io/raylib-clj-demo/).
+- [ClojureWasm](https://github.com/clojurewasm/ClojureWasm) - A JVM-free Clojure runtime written in Zig that calls WebAssembly from Clojure. It can load a library built with `jolt build --library` and call its exports through `jolt_lookup`.
+- [clojure-cloaks](https://github.com/grav/clojure-cloaks) - Platform-idiomatic hello-world demos across Clojure dialects and runtimes, Jolt among them, with a dated comparison table of where each one runs.
+- [clojure-like](https://github.com/ilevd/clojure-like) - A list of Clojure-like languages, ports, dialects, compilers and interpreters, Jolt included, with stars and last-push dates.
 
 ## Community and Support
 
