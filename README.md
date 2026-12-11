@@ -229,6 +229,13 @@ Independently maintained software built with Jolt, hosted and maintained outside
 - [reakt](https://github.com/kmetia/reakt) - A standalone reactive engine over plain atoms, with auto-discovered reactions, cursors, batching and weak subscriptions, porting reagent.ratom semantics to Babashka, JVM Clojure and Jolt.
 - [host](https://github.com/kmetia/host) - A portable host layer for Clojure programs: time and queue primitives, durable writes, file locking, an EDN settings and credential store, and process-tree management across Babashka, JVM Clojure and Jolt.
 - [loader](https://github.com/kmetia/loader) - One contract for finding, resolving, loading and unloading namespaces, vars, classes and resources across Babashka, the JVM and Jolt, aimed at plugins and extensions.
+- [net](https://github.com/kmetia/net) - The outbound and wire layer for kmetia's Clojure programs: one HTTP entry point, JSON, JSON-RPC, SSE framing and OAuth/JWT primitives, built on host. Its tests run under Jolt.
+- [mcp](https://github.com/kmetia/mcp) - A Model Context Protocol client with stdio and streamable HTTP transports and OAuth for protected servers, built on host and net. Its tests run under Jolt.
+- [ai](https://github.com/kmetia/ai) - Provider and authentication library for the kmet agent: model catalogs, wire adapters for Anthropic, OpenAI, Google, Bedrock and Mistral, OAuth and API-key resolution, and usage accounting. Its tests run under Jolt.
+- [hikap](https://github.com/kmetia/hikap) - A toolkit-agnostic Hiccup component engine with keyed reconciliation, function components and per-instance state, built on reakt and shared by kmetia's terminal and Tk backends. Its tests run under Jolt.
+- [tui](https://github.com/kmetia/tui) - A terminal UI library built on hikap and reakt, with components, input handling and differential rendering. Its tests run under Jolt.
+- [tk](https://github.com/kmetia/tk) - A Tcl/Tk 8.6+ backend for hikap, covering the classic tk and themed ttk widget sets through a Tcl adapter over host FFI. Its tests run under Jolt.
+- [sklop](https://github.com/kmetia/sklop) - The composition layer above srce: rows, bundles, profiles, patches and mounts as data, a small EDN language for assembling plugin trees. Its tests run under Jolt.
 
 ### Sandboxing and Virtualization
 
@@ -274,6 +281,7 @@ Independently maintained software built with Jolt, hosted and maintained outside
 - [voxel-siege](https://github.com/yogthos/voxel-siege) - An artillery sandbox where you fire a cannon at a voxel castle, rendered with raylib over the C ABI.
 - [vector-feedback](https://github.com/jasalt/vector-feedback) - An interactive video-feedback instrument built on [slipstream](https://github.com/jlt-commons/slipstream). Previous frames are reprojected through a movable pinhole camera, so panning, rolling and dollying it produces spirals and tunnels.
 - [jolt-wasm-raylib-experiment](https://github.com/jasalt/jolt-wasm-raylib-experiment) - An experiment in running a Jolt app in the browser through Chez Scheme's Emscripten portable-bytecode target, rendering with raylib.
+- [jolt-android-experiment](https://github.com/jasalt/jolt-android-experiment) - An early proof of concept running Jolt and Chez Scheme as the native core of an Android 15 app. The raylib demo gallery it started has since moved on to [raylib-android](https://github.com/jlt-commons/raylib-android).
 - [joltlibretro](https://github.com/racklr-dev/joltlibretro) - A [libretro](https://www.libretro.com) frontend that `dlopen`s a core and drives it over `jolt.ffi`. Its terminal frontend draws frames as ANSI half-blocks and reads the keyboard, enough to play the free NES game Super Tilt Bro. in a TUI.
 - [wii-jolt](https://github.com/b12n-oss/wii-jolt) - Programs for the Nintendo Wii built from stock raylib 6.0, Chez Scheme 10.4.1 and Clojure through Jolt, compiled with devkitPro and tested in the Dolphin emulator.
 
@@ -373,6 +381,7 @@ Ordinary Clojure/JVM libraries confirmed to load and pass their conformance chec
 - [Module Map](https://jolt-lang.net/docs/MODULES.html) - A contributor-oriented tour of the `jolt` codebase.
 - [RFCs](https://jolt-lang.net/docs/rfc/README.html) - Design notes behind Jolt's language decisions: transients, type hints, structural type inference, the numeric tower, and more.
 - [Language Specification](https://jolt-lang.net/docs/spec/README.html) - The formal spec, including a coverage report against `clojure.core`.
+- [jolt-lang.github.io](https://github.com/jolt-lang/jolt-lang.github.io) - The source of the jolt-lang.net documentation site.
 
 ## Ecosystem Infrastructure
 
@@ -397,6 +406,7 @@ Other projects worth knowing about while exploring the Jolt ecosystem.
 - [ClojureWasm](https://github.com/clojurewasm/ClojureWasm) - A JVM-free Clojure runtime written in Zig that calls WebAssembly from Clojure. It can load a library built with `jolt build --library` and call its exports through `jolt_lookup`.
 - [clojure-cloaks](https://github.com/grav/clojure-cloaks) - Platform-idiomatic hello-world demos across Clojure dialects and runtimes, Jolt among them, with a dated comparison table of where each one runs.
 - [clojure-like](https://github.com/ilevd/clojure-like) - A list of Clojure-like languages, ports, dialects, compilers and interpreters, Jolt included, with stars and last-push dates.
+- [datomworld](https://github.com/sonwh98/datomworld) - datom.world, a multi-platform system that treats all computation as streams of tuples, with its own compiler frontend and CESK VMs. Its docs record an evaluation of Jolt as a test runner and a plan to port the codebase to it.
 
 ## Community and Support
 
