@@ -236,6 +236,7 @@ Independently maintained software built with Jolt, hosted and maintained outside
 - [tui](https://github.com/kmetia/tui) - A terminal UI library built on hikap and reakt, with components, input handling and differential rendering. Its tests run under Jolt.
 - [tk](https://github.com/kmetia/tk) - A Tcl/Tk 8.6+ backend for hikap, covering the classic tk and themed ttk widget sets through a Tcl adapter over host FFI. Its tests run under Jolt.
 - [sklop](https://github.com/kmetia/sklop) - The composition layer above srce: rows, bundles, profiles, patches and mounts as data, a small EDN language for assembling plugin trees. Its tests run under Jolt.
+- [relatum](https://github.com/yogthos/relatum) - A relational store for Jolt that ports relic's query engine and adds a declarative schema layer. Tables are described in SQL-ish DDL, and the library enforces types, required columns, uniques, foreign keys and cascade deletes.
 
 ### Sandboxing and Virtualization
 
@@ -255,6 +256,8 @@ Independently maintained software built with Jolt, hosted and maintained outside
 - [march](https://github.com/not-unread/march) - DIRGE, an agentic coding loop and intent-grounding engine, translated from Rust to Jolt, covering its agent loop, compression engine and memory system.
 - [veriframe](https://github.com/yogthos/veriframe) - An OpenAI-compatible server that wraps a model in a claim-first verification loop, checking each step of its reasoning with Z3 and Prolog before letting a combinatorial lemma through.
 - [faraday](https://github.com/racklr-dev/faraday) - An agent harness with a control plane: it admits work against a resource budget, authorizes it with Cedar policy, runs it in libkrun microVMs and records every thread message in an append-only ledger, with a web console and a TUI to watch it live. A monorepo over jolt-microvm, jolt-cedar, jolt-oci and the rest of the racklr-dev libraries.
+- [agent-orchestrator](https://github.com/yogthos/agent-orchestrator) - An MCP server, built with Jolt, that lets agents in different harnesses such as Claude Code and Codex message each other, take turns in gated workflows, hold leased claims on shared resources and search one shared history.
+- [cognitive-hydraulics](https://github.com/yogthos/cognitive-hydraulics) - A neurosymbolic reasoning engine combining Soar and ACT-R, where the symbolic engine stays in control and consults an LLM as a heuristic oracle at defined points. Its specs are checked with [writ](https://github.com/jlt-commons/writ).
 
 ### Applications
 
@@ -283,6 +286,8 @@ Independently maintained software built with Jolt, hosted and maintained outside
 - [jolt-wasm-raylib-experiment](https://github.com/jasalt/jolt-wasm-raylib-experiment) - An experiment in running a Jolt app in the browser through Chez Scheme's Emscripten portable-bytecode target, rendering with raylib.
 - [jolt-android-experiment](https://github.com/jasalt/jolt-android-experiment) - An early proof of concept running Jolt and Chez Scheme as the native core of an Android 15 app. The raylib demo gallery it started has since moved on to [raylib-android](https://github.com/jlt-commons/raylib-android).
 - [joltlibretro](https://github.com/racklr-dev/joltlibretro) - A [libretro](https://www.libretro.com) frontend that `dlopen`s a core and drives it over `jolt.ffi`. Its terminal frontend draws frames as ANSI half-blocks and reads the keyboard, enough to play the free NES game Super Tilt Bro. in a TUI.
+- [hegemony](https://github.com/yogthos/hegemony) - A territory-control tactics game for two to four players, where units surround enemy groups as in Go. Written in Jolt and rendered with UPBGE through [upbge-jolt](https://github.com/jlt-commons/upbge-jolt).
+- [naval-battle](https://github.com/yogthos/naval-battle) - Two voxel warships duel on a simulated particle ocean until one sinks, rendered with raylib and simulated with Box3D.
 - [wii-jolt](https://github.com/b12n-oss/wii-jolt) - Programs for the Nintendo Wii built from stock raylib 6.0, Chez Scheme 10.4.1 and Clojure through Jolt, compiled with devkitPro and tested in the Dolphin emulator.
 
 ## JVM and Clojure Libraries That Run on Jolt
