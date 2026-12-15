@@ -327,11 +327,13 @@ Ordinary Clojure/JVM libraries confirmed to load and pass their conformance chec
 - [config](https://github.com/yogthos/config) - Environment configuration.
 - [aero](https://github.com/juxt/aero) - EDN configuration with tag literals (`#ref`/`#env`/`#or`/`#profile`/`#long`, and more).
 - [mount](https://github.com/tolitius/mount) - Application state lifecycle (`defstate`, start/stop/swap, restart on recompile).
+- [spindel](https://github.com/replikativ/spindel) - A cross-platform FRP runtime with a git-like memory model. Its experimental Jolt port runs the README example without a JVM, on a Jolt revision newer than v0.8.34.
 
 ### Databases
 
 - [clojure.jdbc](https://github.com/yogthos/clojure.jdbc) - Via [db](https://github.com/jolt-lang/db)'s `jdbc.core`, over built-in SQLite access.
 - [migratus](https://github.com/yogthos/migratus) - Database migrations over [db](https://github.com/jolt-lang/db).
+- [konserve](https://github.com/replikativ/konserve) - A key-value and document store protocol. Its file store runs on Jolt 0.8.31 on Linux with the same disk layout as the JVM and Node stores.
 
 ### Templating Markup and Text
 
@@ -359,6 +361,9 @@ Ordinary Clojure/JVM libraries confirmed to load and pass their conformance chec
 - [standard-clojure-style-jolt](https://github.com/crimeminister/standard-clojure-style-jolt) - A port of [Standard Clojure Style](https://github.com/oakmac/standard-clojure-style-js) to Jolt: a `standard-clj` CLI (`check`/`fix`/`list`, stdin support, `.standard-clj.edn` config) plus a library API (`format`/`parse`/`parse-ns`), compiling to a native binary with no JVM.
 - [fizzjolt](https://github.com/dxnn/fizzjolt) - A differential fuzzer that generates Clojure forms as data, runs each one on Jolt and on JVM Clojure, and reports where the results disagree.
 - [grenadine](https://github.com/clojurestar/grenadine) - A portable dependency resolver in pure Clojure, pomegranate without the JVM, used by Glojure and Jolt. It resolves Maven, Git and local coordinates into tools.deps-shaped bases with deterministic locks.
+- [jolt-bindgen](https://github.com/noonian/jolt-bindgen) - A binding generator that reads C headers with clang and writes `jolt.ffi` namespaces from them.
+- [is-jolt-fast-yet](https://github.com/jlt-commons/is-jolt-fast-yet) - Benchmarks tracking how Jolt performs against JVM Clojure, babashka and jank over time, with a [results page](https://jlt-commons.github.io/is-jolt-fast-yet/). A fork of is-jank-fast-yet.
+- [glitter-uikit-demo](https://github.com/statonjr/glitter-uikit-demo) - Example macOS apps built with [glitter-uikit](https://github.com/jlt-commons/glitter-uikit), such as a particles demo and an FX demo, with a Brewfile that installs Jolt and its native dependencies.
 
 ## Documentation and Guides
 
@@ -407,6 +412,7 @@ Other projects worth knowing about while exploring the Jolt ecosystem.
 - [clojure-cloaks](https://github.com/grav/clojure-cloaks) - Platform-idiomatic hello-world demos across Clojure dialects and runtimes, Jolt among them, with a dated comparison table of where each one runs.
 - [clojure-like](https://github.com/ilevd/clojure-like) - A list of Clojure-like languages, ports, dialects, compilers and interpreters, Jolt included, with stars and last-push dates.
 - [datomworld](https://github.com/sonwh98/datomworld) - datom.world, a multi-platform system that treats all computation as streams of tuples, with its own compiler frontend and CESK VMs. Its docs record an evaluation of Jolt as a test runner and a plan to port the codebase to it.
+- [bioscoop](https://github.com/danielsz/bioscoop) - A Lisp DSL that compiles to FFmpeg filtergraphs. Its tools for extracting filter metadata from FFmpeg run on Jolt and call FFmpeg through `jolt.ffi`.
 
 ## Community and Support
 
