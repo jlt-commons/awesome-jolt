@@ -95,10 +95,12 @@ Glimmer is Jolt's reactive GUI toolkit. One portable core plus a backend per pla
 - [glimmer-qt](https://github.com/jolt-lang/glimmer-qt) - A Qt Quick backend, extracted from [snitt](https://github.com/isaksky/snitt). Its native bridge builds on first use from a git dep, given Qt 6 and a C++17 compiler.
 - [glimmer-gl](https://github.com/jolt-lang/glimmer-gl) - OpenGL primitives for glimmer: composable 3D geometry and shaders as data, plus `:gl-area` and `:scale` widgets registered into glimmer-gtk.
 - [glimmer-datastar](https://github.com/jolt-lang/glimmer-datastar) - A web backend over [Datastar](https://data-star.dev): implements the server side of the Datastar v1.0 wire protocol, JSON signals on actions and `datastar-patch-*` SSE events, with no Ring middleware stack needed.
+- [glimmer-datastar-client](https://github.com/jolt-lang/glimmer-datastar-client) - The client half of glimmer-datastar: a native thin client that draws a page streamed over SSE with whichever glimmer backend the app requires, keeps the page's signals, and posts user input back. Early, though the loop works end to end.
+- [glimmer-cui](https://github.com/jolt-lang/glimmer-cui) - A backend for [CUI](https://github.com/yappologistic/CUI): reagent-style components and ratoms over CUI's native immediate-mode widgets, built on [cui-jolt](https://github.com/jlt-commons/cui-jolt)'s binding.
 
 ## Community Projects
 
-Projects maintained at [jlt-commons](https://jlt-commons.github.io), a community-led home for adopted Jolt libraries and for new work the core team doesn't want to own directly. Six of these arrived by transfer from their original maintainer, with stars, issues, and history intact. Four moved over from jolt-lang, and their old URLs redirect. Twenty-seven were started here, twenty of them by Jolt's author. Each keeps its own release cadence, and thirteen publish their own docs at `jlt-commons.github.io/<repo>/`.
+Projects maintained at [jlt-commons](https://jlt-commons.github.io), a community-led home for adopted Jolt libraries and for new work the core team doesn't want to own directly. Seven of these arrived by transfer from their original maintainer, with stars, issues, and history intact. Four moved over from jolt-lang, and their old URLs redirect. Thirty-two were started here, twenty-five of them by Jolt's author. Each keeps its own release cadence, and thirteen publish their own docs at `jlt-commons.github.io/<repo>/`.
 
 ### Graphics and Games
 
@@ -132,9 +134,14 @@ Projects maintained at [jlt-commons](https://jlt-commons.github.io), a community
 - [ensemble](https://github.com/jlt-commons/ensemble) - Erlang processes and the OTP behaviours on Jolt's native fibers: links, exit signals, monitors, selective receive, `gen_server`, `gen_statem`, `gen_event`, supervisors, and applications. Distribution is not part of it yet.
 - [tapestry](https://github.com/jlt-commons/tapestry) - Structured concurrency primitives for Clojure on Jolt, backed by `core.async` fiber handles rather than manifold. Marked pre-1.0.
 
+### Fault Tolerance
+
+- [warden](https://github.com/jlt-commons/warden) - Circuit breaker, retry, rate limiter, bulkhead, time limiter and cache, porting [resilience4j](https://github.com/resilience4j/resilience4j)'s semantics to plain Clojure so the same code runs on Jolt and on the JVM.
+
 ### Networking
 
 - [plumeria](https://github.com/jlt-commons/plumeria) - A keep-alive HTTP/1.1 server that runs each connection on its own Jolt fiber, so handlers make plain blocking calls while the sockets underneath stay non-blocking.
+- [h2o-jolt](https://github.com/jlt-commons/h2o-jolt) - A Ring adapter over the [h2o](https://github.com/h2o/h2o) HTTP server, serving HTTP/1.1 and HTTP/2 in cleartext or over TLS. Its API follows [ring-chez-adapter](https://github.com/jolt-lang/ring-chez-adapter), so switching between the two mostly means changing the require.
 
 ### Storage
 
@@ -144,6 +151,12 @@ Projects maintained at [jlt-commons](https://jlt-commons.github.io), a community
 
 - [instaparse](https://github.com/jlt-commons/instaparse) - A port of [Instaparse](https://github.com/Engelberg/instaparse): EBNF and ABNF grammars turned into parsers, with left-recursive and ambiguous grammar support, hiccup and enlive output, and detailed error reporting.
 - [clj-to-ys](https://github.com/jlt-commons/clj-to-ys) - Translates Clojure source into idiomatic [YS (YAMLScript)](https://yamlscript.org), as a CLI or a library, built on the instaparse port.
+- [buzz-parse](https://github.com/jlt-commons/buzz-parse) - An HTML parser built on [lexbor](https://github.com/lexbor/lexbor), with the API of [crouton](https://github.com/weavejester/crouton) plus CSS selectors and fragment parsing. The tree it returns is the one `clojure.xml/parse` produces, so `clojure.zip/xml-zip` works on it.
+- [yyjson-jolt](https://github.com/jlt-commons/yyjson-jolt) - JSON over the [yyjson](https://github.com/ibireme/yyjson) C library, with a `clojure.data.json`-shaped API.
+
+### Cryptography
+
+- [minisign-jolt](https://github.com/jlt-commons/minisign-jolt) - [minisign](https://github.com/jedisct1/minisign) signatures: generate keys, sign and verify, with files the minisign CLI reads and writes. Covers Ed25519 keys and the post-quantum SLH-DSA keys of minisign 2.0.
 
 ### Logging
 
@@ -176,7 +189,8 @@ Projects maintained at [jlt-commons](https://jlt-commons.github.io), a community
 - [jolt-lsp](https://github.com/jlt-commons/jolt-lsp) - A language server and agent toolset for Jolt projects. One pure engine works over an in-memory index, and MCP, a JSON CLI and LSP are thin transports over it, with a coding agent as the first consumer and the editor as the second.
 - [jolt-nrepl-mcp](https://github.com/jlt-commons/jolt-nrepl-mcp) - An MCP server, written in Jolt, that gives a coding agent a persistent nREPL session to evaluate, reload, run tests, repair syntax and make structural edits in.
 - [jolt-skills](https://github.com/jlt-commons/jolt-skills) - Agent skills for building on the jolt-lang and jlt-commons stack, covering projects and FFI through web, data, GUI, games and concurrency.
-- [nrepl-kimi-code-plugin](https://github.com/jlt-commons/nrepl-kimi-code-plugin) - A Kimi Code plugin, written in Jolt, that evaluates in a persistent Jolt nREPL session.
+- [jolt-kimi-plugin](https://github.com/jlt-commons/jolt-kimi-plugin) - A Kimi Code plugin, written in Jolt, that evaluates in a persistent Jolt nREPL session.
+- [jolt-claude-plugin](https://github.com/jlt-commons/jolt-claude-plugin) - A Claude Code plugin whose hook runs [jolt-lsp](https://github.com/jlt-commons/jolt-lsp) after every edit of a Clojure file. It repairs a dropped paren where it can, lints the file, and blocks on anything it can't fix so the agent sees the `file:line:col` list.
 - [overseer](https://github.com/jlt-commons/overseer) - A local-first agent loop. Sensors watch the screen, camera or clipboard, [lev](https://github.com/jlt-commons/lev) answers typed questions about what they saw, and a Jolt function acts on the answers.
 
 ## Applications and Libraries
@@ -199,11 +213,13 @@ Independently maintained software built with Jolt, hosted and maintained outside
 ### Libraries
 
 - [jolt-net](https://github.com/casselc/jolt-net) - A portable, dependency-free socket layer for Jolt: endpoints, name resolution, owned sockets and structured native errors. It was written because Jolt had three partial socket stacks, each duplicating the same raw FFI over `sockaddr` structs.
-- [yyjson-jolt](https://github.com/fricze/yyjson-jolt) - JSON over the [yyjson](https://github.com/ibireme/yyjson) C library, with a `clojure.data.json`-shaped API.
+- [jolt-tcp](https://github.com/casselc/jolt-tcp) - A TCP server and blocking client compatible with [Teensyp](https://github.com/weavejester/teensyp), on Jolt's fiber-aware `java.net.Socket` and `ServerSocket`. Needs Jolt 0.8.32 or newer.
+- [jolt-http](https://github.com/casselc/jolt-http) - An HTTP/1.1 server in the style of [Capra](https://github.com/weavejester/capra): an incremental parser and a Ring-shaped handler contract over jolt-tcp, with keep-alive, pipelining, chunked and streaming bodies, file responses and async handlers.
 - [jjson](https://github.com/antlobach/jjson) - JSON encoding and decoding for Jolt, backed by [yyjson](https://github.com/ibireme/yyjson), with string and UTF-8 byte-array APIs and exact-number options.
 - [jolt-sdl3](https://github.com/jbondeson/jolt-sdl3) - [SDL3](https://libsdl.org) bindings, all through `jolt.ffi`, so there's no JVM, JNI or C shim to build.
 - [joltc-jlt](https://github.com/noonian/joltc-jlt) - The [Jolt Physics](https://github.com/jrouwe/JoltPhysics) engine for the Jolt runtime, an unrelated project that happens to share the name, bound through [joltc](https://github.com/amerkoleci/joltc), the engine's C API.
 - [jolt-hegel](https://github.com/chucklehead-dev/jolt-hegel) - Property-based and stateful testing for Jolt, Babashka and JVM Clojure, backed by the [Hegel](https://hegel.dev/) generation and shrinking engine.
+- [vibe.check](https://github.com/chucklehead-dev/vibe.check) - One property-testing interface for the Clojure family with several backends, among them test.check and jolt-hegel. Each backend reports what it can do, so a property that needs a missing feature is refused clearly instead of failing.
 - [jolt-merkle](https://github.com/racklr-dev/jolt-merkle) - RFC9162 Merkle trees and RFC 4 subtree algorithms: bit/uint64 primitives, a pure-Clojure SHA-256, node tables + inclusion paths, subtree validity/inclusion/consistency proofs, and the two-subtree covering algorithm. Pure Clojure, no natives.
 - [jolt-mtc](https://github.com/racklr-dev/jolt-mtc) - Merkle Tree Certificates (draft-ietf-plants-merkle-tree-certs): X.509 certificates whose signature is an inclusion proof into an append-only issuance log plus a quorum of cosignatures, with CA/witness/verifier services and nginx/envoy integrations. Composes jolt-merkle and jolt-x509.
 - [jolt-x509](https://github.com/racklr-dev/jolt-x509) - A minimal DER (X.690) codec and X.509 Name / Validity / AlgorithmIdentifier / Certificate parsing. Pure Clojure, no natives.
@@ -222,8 +238,12 @@ Independently maintained software built with Jolt, hosted and maintained outside
 - [malai](https://github.com/b12n-oss/malai) - [Specter](https://github.com/redplanetlabs/specter) on Jolt: a fork that keeps the `com.rpl.specter` namespaces, so existing `require` lines work unchanged, and caches paths per call site.
 - [phuttan](https://github.com/b12n-oss/phuttan) - A MySQL and MariaDB driver that binds libmariadb through `jolt.ffi`, so code written against next.jdbc runs on Jolt with no JVM or JDBC driver.
 - [jolt-postgres](https://github.com/chucklehead-dev/jolt-postgres) - A minimal PostgreSQL driver for Jolt's shared `jdbc.core` driver SPI, calling the `libpq` client library through `jolt.ffi`.
-- [jolt-http](https://github.com/cannotkenpute/jolt-http) - An explicit HTTP/1.1 client, plain and HTTPS, that speaks directly over Jolt's own `jolt.socket.native` sockets with no JVM and no `java.net`.
-- [Tapi](https://github.com/ronniedroid/Tapi) - Work-in-progress GTK4 and libadwaita bindings for Clojure on Jolt, generated from GIR.
+- [jolt-duckdb](https://github.com/chucklehead-dev/jolt-duckdb) - An in-process DuckDB driver for the same `jdbc.core` driver SPI. Requiring it registers `duckdb:` without loading the native library, and a setup task fetches a pinned DuckDB release.
+- [jolt-chdb](https://github.com/chucklehead-dev/jolt-chdb) - An in-process chDB driver for `jdbc.core`, calling `libchdb` through `jolt.ffi` with no server or sidecar.
+- [dao-http](https://github.com/cannotkenpute/dao-http) - An explicit HTTP/1.1 client and server, plain and HTTPS, that speaks directly over Jolt's own `jolt.socket.native` sockets with no JVM and no `java.net`. Formerly jolt-http, now the HTTP layer of [datom.world](https://datom.world).
+- [Tapi](https://github.com/binary-carrots/Tapi) - Work-in-progress GTK4 and libadwaita bindings for Clojure on Jolt, generated from GIR.
+- [Giran](https://github.com/binary-carrots/Giran) - Reads GObject Introspection `.gir` files into plain Clojure data and answers questions across namespaces, such as which properties a class inherits. No dependencies, and it runs on the JVM and Jolt alike. It started as the parser of Tapi's binding generator.
+- [glimmer-makepad](https://github.com/antlobach/glimmer-makepad) - A [glimmer](https://github.com/jolt-lang/glimmer) backend that draws its own widgets with [Makepad](https://github.com/makepad/makepad) through a Rust C ABI. Glimmer keeps the components and reconciliation, and Rust owns the widget tree, layout and input. Not a complete Makepad binding.
 - [anchan](https://github.com/b12n-oss/anchan) - A terminal widget you can put in a GTK 4 window from Jolt, starting with a VTE backend. Early: it runs on Apple Silicon macOS, and Linux is untested.
 - [srce](https://github.com/kmetia/srce) - A dependency-free Clojure kernel with a context tree, services claimed by keyword, plugins as data and reversible effects. Runs on Babashka, JVM Clojure and Jolt.
 - [reakt](https://github.com/kmetia/reakt) - A standalone reactive engine over plain atoms, with auto-discovered reactions, cursors, batching and weak subscriptions, porting reagent.ratom semantics to Babashka, JVM Clojure and Jolt.
@@ -237,6 +257,16 @@ Independently maintained software built with Jolt, hosted and maintained outside
 - [tk](https://github.com/kmetia/tk) - A Tcl/Tk 8.6+ backend for hikap, covering the classic tk and themed ttk widget sets through a Tcl adapter over host FFI. Its tests run under Jolt.
 - [sklop](https://github.com/kmetia/sklop) - The composition layer above srce: rows, bundles, profiles, patches and mounts as data, a small EDN language for assembling plugin trees. Its tests run under Jolt.
 - [relatum](https://github.com/yogthos/relatum) - A relational store for Jolt that ports relic's query engine and adds a declarative schema layer. Tables are described in SQL-ish DDL, and the library enforces types, required columns, uniques, foreign keys and cascade deletes.
+- [holon](https://github.com/yogthos/holon) - A sparse predictive lattice of small interacting models, written in Jolt as an attempt at an alternative to one monolithic Transformer. It ports HTM spatial poolers and temporal memory, with stores, encoders and an online readout around them.
+- [cromulent](https://github.com/noonian/cromulent) - A persistent e-graph, the data structure of equality saturation, as a value: every operation returns a new e-graph and leaves the old one intact. One source for Jolt, the JVM and ClojureScript. Its author calls it a toy for learning.
+- [bendix](https://github.com/noonian/bendix) - A symbolic simplifier built on cromulent e-graphs, running on Jolt and the JVM from one source. Also labelled a toy.
+- [jolt-framebuffer](https://github.com/racklr-dev/jolt-framebuffer) - Guest framebuffers as data: one `frame` value, decoded to flat RGBA and handed to a sink that doesn't care about the display. Covers virtio-gpu scanout formats and libretro's pixel formats.
+- [muschel](https://github.com/replikativ/muschel) - Parses bash and POSIX shell source into an AST, checks it against an allow/deny policy, and runs it through a pluggable host, built for LLM agent shells. Runs on Jolt 0.8.35 as well as the JVM, babashka, Node.js and the browser.
+- [kabel](https://github.com/replikativ/kabel) - A connection library that models a bidirectional wire for passing Clojure values between peers over WebSockets. Its client runs on Jolt through the Jolt HTTP provider.
+- [rephrase](https://github.com/seancorfield/rephrase) - Rephrases exceptions to be friendlier to beginners. Supports Clojure 1.10, Babashka and Jolt 0.8.8 or later.
+- [sugar](https://github.com/paintparty/sugar) - Styles console text with ANSI SGR codes, adapts to the terminal's background and color level, and converts the same styles to CSS for browser consoles. Works with Clojure, ClojureScript, Babashka and Jolt.
+- [jcss](https://github.com/kushidesign/jcss) - CSS written as Clojure maps, producing modern nested CSS with Malli-backed warnings. Works with Clojure, ClojureScript on Node, Babashka and Jolt.
+- [cssyes](https://github.com/kushidesign/cssyes) - Prints CSS in the terminal with syntax highlighting and themes. Experimental, and needs Jolt v0.8.24 or higher.
 
 ### Sandboxing and Virtualization
 
@@ -258,6 +288,8 @@ Independently maintained software built with Jolt, hosted and maintained outside
 - [faraday](https://github.com/racklr-dev/faraday) - An agent harness with a control plane: it admits work against a resource budget, authorizes it with Cedar policy, runs it in libkrun microVMs and records every thread message in an append-only ledger, with a web console and a TUI to watch it live. A monorepo over jolt-microvm, jolt-cedar, jolt-oci and the rest of the racklr-dev libraries.
 - [agent-orchestrator](https://github.com/yogthos/agent-orchestrator) - An MCP server, built with Jolt, that lets agents in different harnesses such as Claude Code and Codex message each other, take turns in gated workflows, hold leased claims on shared resources and search one shared history.
 - [cognitive-hydraulics](https://github.com/yogthos/cognitive-hydraulics) - A neurosymbolic reasoning engine combining Soar and ACT-R, where the symbolic engine stays in control and consults an LLM as a heuristic oracle at defined points. Its specs are checked with [writ](https://github.com/jlt-commons/writ).
+- [mycelium](https://github.com/mycelium-clj/mycelium) - Structures an application as a graph of cells, each a pure data transformation with Malli input and output schemas, so a coding agent implements one cell without seeing the rest. Runs on Jolt with [time](https://github.com/jolt-lang/time) and [crypto](https://github.com/jolt-lang/crypto) added.
+- [seon](https://github.com/seantempesta/seon) - A Clojure runtime for coding agents built on Jolt, Datahike over LMDB and Datastar. Each agent works in a copy-on-write process on its own Datahike branch, and code, docs, tasks and tests all live as queryable data in one runtime.
 
 ### Applications
 
@@ -276,6 +308,9 @@ Independently maintained software built with Jolt, hosted and maintained outside
 - [hyperjay](https://github.com/racklr-dev/hyperjay) - A barebones orchestrator for [jolt-microvm](https://github.com/racklr-dev/jolt-microvm) VMs on libkrun, with a GTK4 bench drawn by [glimmer-gtk](https://github.com/jolt-lang/glimmer-gtk). You pick a card, which is data describing a VM, then boot it, reboot it or stop it from the bench. Linux with KVM only.
 - [jonquil](https://github.com/b12n-oss/jonquil) - A DrRacket-style Clojure IDE written in Jolt, with a Definitions editor, an Interactions console, and a Stop that really stops. Jolt programs run out of process over nREPL, and it can also attach to JVM Clojure, ClojureDart, ClojureScript and jank.
 - [cloncher](https://github.com/licht1stein/cloncher) - A keyboard-first Linux launcher for apps, files and desktop actions, built with Jolt and [CUI](https://github.com/yappologistic/CUI), with its menu tree kept in EDN.
+- [urania](https://github.com/fricze/urania) - A desktop chat app for Claude, drawn with [glimmer-cui](https://github.com/jolt-lang/glimmer-cui) and talking to the agent over the Agent Client Protocol. It has several chats, subchats branched from part of a reply, image attachments, and every chat saved as markdown.
+- [narcis](https://github.com/johnmn3/narcis) - [jonquil](https://github.com/b12n-oss/jonquil) ported to [eve](https://github.com/SeniorCareMarket/eve): the editor's state lives in Eve disk atoms, so undo works across a restart, and the window is a browser page the launcher serves. Runs on Jolt v0.8.23 or later.
+- [datom-maps](https://github.com/cannotkenpute/datom-maps) - An open map and place-discovery app on [datom.world](https://datom.world). One Clojure core drives a web server on the JVM plus native iOS and Android shells, with the mobile core cross-compiled by Jolt.
 
 ### Graphics and Games
 
@@ -367,6 +402,11 @@ Ordinary Clojure/JVM libraries confirmed to load and pass their conformance chec
 - [fizzjolt](https://github.com/dxnn/fizzjolt) - A differential fuzzer that generates Clojure forms as data, runs each one on Jolt and on JVM Clojure, and reports where the results disagree.
 - [grenadine](https://github.com/clojurestar/grenadine) - A portable dependency resolver in pure Clojure, pomegranate without the JVM, used by Glojure and Jolt. It resolves Maven, Git and local coordinates into tools.deps-shaped bases with deterministic locks.
 - [jolt-bindgen](https://github.com/noonian/jolt-bindgen) - A binding generator that reads C headers with clang and writes `jolt.ffi` namespaces from them.
+- [compiler-playground](https://github.com/jolt-lang/compiler-playground) - A place for experiments on the Jolt compiler, with a copy of jolt as a git subtree, a seeded workload generator with reference oracles, and `core.match` correctness tests and benchmarks.
+- [clj-conformance](https://github.com/chucklehead-dev/clj-conformance) - Runs small Clojure programs on JVM Clojure, Jolt, Babashka, jank and ClojureCLR to find where they disagree, with a runtime and property matrix and a daily CI run.
+- [jolt-ui-test](https://github.com/racklr-dev/jolt-ui-test) - One test language for Jolt UIs, whether terminal, CUI, native GUI or Blender-style. A state tier reads glimmer's reactive atoms without rendering, and a rendered tier drives the real process through a pty, widget tree or browser. Needs Jolt 0.8.34 or later.
+- [tbd](https://github.com/racklr-dev/tbd) - A Gherkin BDD runner for Jolt, formerly jolt-gherkin, that sets scenarios beside tests, property laws and proofs against one behaviour graph, checked with [writ](https://github.com/jlt-commons/writ).
+- [jolt-slopfuge](https://github.com/racklr-dev/jolt-slopfuge) - Lints prose against a list of stock AI phrasing and reports counts without rewriting anything unless asked. Runs under Jolt or Babashka, with JSON, grep and pretty reporters and a `--fix` mode.
 - [is-jolt-fast-yet](https://github.com/jlt-commons/is-jolt-fast-yet) - Benchmarks tracking how Jolt performs against JVM Clojure, babashka and jank over time, with a [results page](https://jlt-commons.github.io/is-jolt-fast-yet/). A fork of is-jank-fast-yet.
 - [glitter-uikit-demo](https://github.com/statonjr/glitter-uikit-demo) - Example macOS apps built with [glitter-uikit](https://github.com/jlt-commons/glitter-uikit), such as a particles demo and an FX demo, with a Brewfile that installs Jolt and its native dependencies.
 
@@ -374,6 +414,7 @@ Ordinary Clojure/JVM libraries confirmed to load and pass their conformance chec
 
 - [Getting Started](https://jolt-lang.net/docs/getting-started.html) - Requirements and installation for Linux and macOS.
 - [b12n-gamedev-course](https://github.com/burinc/b12n-gamedev-course) - A free course that teaches Lisp and game programming together, in six phases from a first line of Clojure to a shipped raylib game, with Jolt as one of its three Lisps.
+- [jolt-raylib](https://github.com/zhaoyul/jolt-raylib) - A game-development practice ground in Chinese: eleven lessons and small games that call raylib 6.0 straight through `jolt.ffi`, followed by an API gallery, each lesson ending in homework.
 - [Rationale](https://jolt-lang.net/docs/rationale.html) - Why Jolt targets Chez Scheme instead of the JVM.
 - [Differences from Clojure](https://jolt-lang.net/docs/differences.html) - Where Jolt's semantics diverge from JVM Clojure.
 - [Host Interop](https://jolt-lang.net/docs/host-interop.html) - Supplying a missing `clojure.core` function or shimming a Java class Jolt doesn't cover yet.
@@ -395,10 +436,11 @@ Ordinary Clojure/JVM libraries confirmed to load and pass their conformance chec
 
 ## Ecosystem Infrastructure
 
-Shared tooling behind the jlt-commons organization, so no individual project maintainer has to build it alone.
+Shared tooling behind the jlt-commons and jolt-lang organizations, so no individual project maintainer has to build it alone.
 
 - [docs-engine](https://github.com/jlt-commons/docs-engine) - A small Babashka static-site generator, its only external dependency `markdown-clj`, that turns a project's `docs/` markdown and a `site.edn` config into a GitHub Pages-ready site.
 - [ci-builds](https://github.com/jlt-commons/ci-builds) - A fan-out CI tool that dispatches every project's own workflow against one pinned Jolt version and renders a single pass/fail table across the org, so a Jolt release regression is caught fleet-wide rather than repo by repo.
+- [jolt-lang/ci-builds](https://github.com/jolt-lang/ci-builds) - The release cascade for jolt-lang, adapted from the one above. When a library gets a new tag, every library that depends on it moves its pin, passes its checks and gets a tag of its own, until the whole organization has caught up.
 - [setup-jolt](https://github.com/jlt-commons/setup-jolt) - A GitHub Action that installs jolt on a runner from its prebuilt releases and verifies the published sha256, covering Linux x86_64 and macOS x86_64/arm64.
 - [meta](https://github.com/jlt-commons/meta) - Governance and the project-proposal queue: how to propose a project, volunteer to maintain one, or ask for something the org isn't doing yet.
 - [.github](https://github.com/jlt-commons/.github) - Org-wide default community health files (profile README, code of conduct, contributing guide, security policy, issue and PR templates), applied to any org repo that doesn't define its own.
